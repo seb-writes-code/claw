@@ -22,7 +22,7 @@ Total estimated: **7 weeks** to TestFlight
 ### M0 — Foundation (Week 1)
 
 - [ ] Create GitHub repo (`seb-writes-code/claw-ios`)
-- [ ] Expo bare workflow scaffold with TypeScript
+- [ ] Xcode project scaffold (SwiftUI, Swift Concurrency)
 - [ ] Nanoclaw: add REST API server (Express or Hono) with auth middleware
 - [ ] Nanoclaw: implement `/api/messages` GET + POST endpoints
 - [ ] Nanoclaw: implement WebSocket server for streaming
@@ -67,7 +67,7 @@ Total estimated: **7 weeks** to TestFlight
 
 - [ ] Nanoclaw: `/api/knowledge` file listing + content endpoints
 - [ ] Knowledge Base screen: folder tree
-- [ ] Markdown rendering with `react-native-markdown-display`
+- [ ] Markdown rendering (AttributedString or swift-markdown-ui)
 - [ ] Wikilink parsing and navigation
 - [ ] Search (client-side, keyword match)
 
@@ -105,7 +105,7 @@ Total estimated: **7 weeks** to TestFlight
 - Edit Obsidian notes from app
 - Multi-group inbox
 - Siri Shortcuts integration
-- Android (React Native cross-platform)
+- Android (separate project if needed)
 
 ---
 

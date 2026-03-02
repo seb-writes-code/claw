@@ -8,9 +8,9 @@ Test at the right level. Don't unit test everything — focus unit tests on logi
 
 ## Unit Tests
 
-**Tool:** Jest + React Native Testing Library
+**Tool:** XCTest + Swift Testing
 
-**Scope:** Pure logic, components in isolation, utility functions
+**Scope:** Pure logic, ViewModels in isolation, utility functions
 
 ### Test Cases
 
@@ -33,7 +33,7 @@ Test at the right level. Don't unit test everything — focus unit tests on logi
 
 ## Integration Tests
 
-**Tool:** Jest + MSW (Mock Service Worker) for API mocking
+**Tool:** XCTest + URLProtocol stubs for API mocking
 
 **Scope:** API client layer, WebSocket handler, data fetching hooks
 
@@ -60,7 +60,7 @@ Test at the right level. Don't unit test everything — focus unit tests on logi
 
 ## End-to-End Tests
 
-**Tool:** Detox (React Native E2E testing on iOS Simulator)
+**Tool:** XCUITest (Xcode UI testing on iOS Simulator)
 
 **Scope:** Full user journeys from app launch to completion
 
