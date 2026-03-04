@@ -17,14 +17,14 @@
 
 ### Live Activities Complexity
 
-**Risk:** ActivityKit integration requires careful handling of push-to-start notifications and background update budgets.
+**Risk:** Live Activities require native Swift code and a custom React Native bridge. This is significantly more complex than standard RN development and may delay v1.1.
 
-**Likelihood:** Medium
+**Likelihood:** High (confirmed by RN community experience)
 
 **Mitigation:**
 - Treat Live Activities as strictly v1.1, not MVP
-- ActivityKit is fully native — no bridging overhead
-- Follow Apple's background activity guidelines to avoid budget exhaustion
+- Evaluate `expo-activity-kit` when it matures
+- Worst case: implement as a native Swift module with thin RN bridge
 
 ---
 
@@ -53,16 +53,16 @@
 
 ---
 
-### SwiftUI Streaming Performance
+### React Native Performance
 
-**Risk:** Frequent state updates during token streaming may cause SwiftUI to re-render too aggressively.
+**Risk:** Streaming token rendering and real-time tool activity feed may cause performance issues in React Native (JS bridge overhead).
 
-**Likelihood:** Low
+**Likelihood:** Low-Medium
 
 **Mitigation:**
-- Use `@Observable` / fine-grained observation to limit re-renders
-- Batch WebSocket token updates (debounce at 50ms before publishing to view)
-- Profile with Xcode Instruments before optimising prematurely
+- Use `react-native-reanimated` for smooth animations
+- Virtualize message list (FlashList instead of FlatList)
+- Batch WebSocket updates (don't re-render on every token — debounce at 50ms)
 
 ---
 
@@ -71,7 +71,7 @@
 | # | Assumption | If Wrong... |
 |---|---|---|
 | A1 | Nanoclaw host is accessible from iPhone (via local network or Tailscale) | Need cloud relay infrastructure |
-| A2 | SwiftUI supports all required UI patterns for the app | May need UIKit fallbacks for edge cases |
+| A2 | React Native can support all required deep iOS integrations | May need to move some features to v1.1 or go fully native |
 | A3 | Chris will handle Xcode/certificate setup | Timeline extends if this is unfamiliar |
 | A4 | Obsidian vault is already accessible to Nanoclaw container | Already confirmed |
 | A5 | TickTick API is stable and sufficient | May need to proxy differently |
@@ -86,7 +86,7 @@
 | Nanoclaw API server | Seb | To be built |
 | Apple Developer account | Chris | Required for TestFlight |
 | Tailscale (or equivalent) | Chris | Required for remote access |
-| Xcode project setup | Chris | Standard setup |
+| Expo bare workflow | Seb | Standard setup |
 | APNs certificate | Chris (via Xcode) | Required for push notifications |
 
 ---

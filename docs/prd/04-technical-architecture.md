@@ -2,26 +2,30 @@
 
 ## Stack Recommendation
 
-### Client: Native Swift (SwiftUI)
+### Client: React Native (Expo Bare Workflow)
 
-**Why native Swift over React Native/Flutter:**
-- First-class iOS integration — SwiftUI, Swift Concurrency, Combine all work natively
-- No JS bridge overhead — critical for smooth streaming token rendering
-- Live Activities and ActivityKit are straightforward with no bridging required
-- Siri Shortcuts, Widgets, and other iOS extensions are first-class citizens
-- Best-in-class performance for real-time UI updates
+**Why React Native over Flutter/Capacitor:**
+- TypeScript — consistent with sandctl and existing codebase
+- Expo ecosystem reduces DevOps overhead significantly
+- Mature native module ecosystem for deep iOS integration
+- Live Activities achievable via `expo-activity-kit` or custom native module
+- Better long-term cross-platform story if Android is ever needed
 
-**Key Frameworks:**
-| Framework / Library | Purpose |
+**Why bare workflow (not managed Expo):**
+- Live Activities require native Swift code
+- Custom push notification handling
+- WebSocket / streaming control at the native layer
+
+**Key Libraries:**
+| Library | Purpose |
 |---|---|
-| SwiftUI | UI layer |
-| Swift Concurrency (async/await) | Async operations, streaming |
-| Combine | Reactive state management |
-| URLSession / URLSessionWebSocketTask | HTTP + WebSocket networking |
-| UserNotifications | Push notifications + APNs |
-| ActivityKit | Live Activities (Dynamic Island / lock screen) |
-| SwiftData / Core Data | Local message cache |
-| Security framework (Keychain) | Secure API key storage |
+| `expo-notifications` | Push notifications + APNs integration |
+| `expo-router` | File-based navigation |
+| `@tanstack/react-query` | Data fetching, caching, optimistic updates |
+| `zustand` | Local UI state management |
+| `react-native-markdown-display` | Render Obsidian markdown |
+| `socket.io-client` / native WebSocket | Real-time streaming |
+| `react-native-mmkv` | Fast local storage (message cache) |
 
 ---
 
@@ -102,7 +106,7 @@ iOS App
 ## iOS-Specific Integrations
 
 ### Live Activities (v1.1)
-- ActivityKit framework — native Swift, no bridging required
+- ActivityKit framework (Swift native module via RN bridge)
 - Shows agent task name + elapsed time on Dynamic Island / lock screen
 - Updated via push notification (background ActivityKit update)
 

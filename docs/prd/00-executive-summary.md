@@ -43,11 +43,11 @@ Timeline: [06 - Timeline & Milestones](./06-timeline-and-milestones.md)
 
 - [Real-time sync](./07-risks-and-assumptions.md#real-time-sync) between app and Nanoclaw host is the core technical challenge
 - Apple review may complicate approval for AI agent interfaces
-- Real-time sync between app and Nanoclaw host is the core technical challenge (see risks doc)
+- Live Activities require native Swift — adds complexity to React Native approach
 
 ## Recommendation
 
-Build MVP in **native Swift (SwiftUI)**. Ship chat + task dashboard first; add knowledge base and Live Activities in v1.1.
+Build MVP in **React Native (Expo bare workflow)**. Ship chat + task dashboard first; add knowledge base and Live Activities in v1.1.
 
 ---
 *PRD authored by Seb, March 2026*
